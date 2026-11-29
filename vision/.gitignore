@@ -1,0 +1,9 @@
+# Kameradan gelen gecici goruntuler
+gelen_goruntuler/
+
+# Ham goruntuler buyuk; kaynak listesi metadata.csv'de
+veri/ham/
+
+sonuclar/toplu_tahmin.csv
+__pycache__/
+*.pyc
