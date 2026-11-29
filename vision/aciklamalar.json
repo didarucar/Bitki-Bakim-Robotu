@@ -1,0 +1,94 @@
+{
+  "_not": "Model nedeni GORMEZ; yalnizca belirtiyi siniflandirir. Asagidaki nedenler bu belirtinin SIK GORULEN nedenleridir ve kullanicinin kontrol etmesi icindir. Teshis degildir.",
+  "belirgin_belirti_yok": {
+    "baslik": "Belirgin belirti yok",
+    "ozet": "Fotoğrafta külleme, yaprak lekesi veya sararmaya benzeyen belirgin bir belirti görülmedi.",
+    "olasi_nedenler": [],
+    "kontrol_et": [
+      "Yaprakların alt yüzüne de bakın; bazı belirtiler önce orada başlar.",
+      "Toprak nemini sensör değerleriyle birlikte değerlendirin."
+    ],
+    "oneriler": [
+      "Mevcut bakım düzenine devam edin."
+    ]
+  },
+  "kulleme_suphesi": {
+    "baslik": "Külleme şüphesi",
+    "ozet": "Yaprak yüzeyinde beyaz-gri, unlu/tozlu bir tabakaya benzeyen görüntü var.",
+    "olasi_nedenler": [
+      "Mantar kaynaklı külleme (yüksek nem + zayıf hava akımı)",
+      "Bitkilerin birbirine çok yakın durması",
+      "Ani sıcaklık farkları (gündüz sıcak, gece serin)"
+    ],
+    "kontrol_et": [
+      "Beyaz tabaka parmakla silinince çıkıyor mu? Çıkıyorsa külleme olasılığı artar.",
+      "Işık yansıması, toz veya su lekesi olmadığından emin olun.",
+      "Lekeler başka yapraklara yayılıyor mu?"
+    ],
+    "oneriler": [
+      "Etkilenen bitkiyi diğerlerinden ayırın.",
+      "Yaprakları ıslatmadan, dipten sulayın.",
+      "Hava akımını artırın; kesin teşhis için bir uzmana danışın."
+    ]
+  },
+  "yaprak_lekesi_belirtisi": {
+    "baslik": "Yaprak lekesi belirtisi",
+    "ozet": "Yaprakta kahverengi, siyah veya koyu renkli lekeler var.",
+    "olasi_nedenler": [
+      "Mantar veya bakteri kaynaklı yaprak lekesi: lekeler yuvarlak, ortası koyu ve çevresi sarı halkalıdır.",
+      "Güneş yanığı: güneşe bakan yüzde solgun, kağıt gibi kuru, açık kahverengi geniş alanlar; genelde halka yoktur.",
+      "Aşırı gübre / tuz birikimi: yaprak uçları ve kenarları kahverengileşir.",
+      "Aşırı sulama veya yaprakta uzun süre kalan su"
+    ],
+    "kontrol_et": [
+      "Lekelerin etrafında sarı halka var mı? (Varsa hastalık lekesi olasılığı artar.)",
+      "Lekeler bitkinin güneşe bakan tarafında mı toplanmış? (Öyleyse güneş yanığı olabilir.)",
+      "Bitki doğrudan öğle güneşi alan bir pencerenin önünde mi?",
+      "Toprak nemi sürekli yüksek mi? (Nem sensörüne bakın.)"
+    ],
+    "oneriler": [
+      "Lekeli yaprakları temiz bir makasla kesip atın.",
+      "Yaprakları ıslatmayın, sulamayı toprağa yapın.",
+      "Güneş yanığından şüpheleniyorsanız bitkiyi dolaylı ışık alan bir yere taşıyın."
+    ]
+  },
+  "sararma_belirtisi": {
+    "baslik": "Sararma belirtisi",
+    "ozet": "Yaprakların geniş bir bölümü sararmış görünüyor.",
+    "olasi_nedenler": [
+      "Aşırı sulama / kök çürümesi (toprak sürekli ıslak)",
+      "Yetersiz sulama (toprak çok kuru, yapraklar sarkık)",
+      "Yetersiz ışık (yeni yapraklar solgun, bitki ışığa doğru uzuyor)",
+      "Fazla doğrudan güneş (solgun-sarı, yanık görünümlü alanlar)",
+      "Besin eksikliği (özellikle azot: önce yaşlı alt yapraklar sararır)",
+      "Doğal yaşlanma (yalnızca en alttaki bir-iki yaşlı yaprak)"
+    ],
+    "kontrol_et": [
+      "Nem sensörü değeri çok yüksek mi, çok düşük mü?",
+      "Sararan yapraklar alttaki yaşlı yapraklar mı, yoksa yeni yapraklar mı?",
+      "Bitki ne kadar ve hangi saatlerde doğrudan güneş alıyor?",
+      "En son ne zaman gübre verildi?"
+    ],
+    "oneriler": [
+      "Önce sulama düzenini kontrol edin; nem sensörü değerine göre ayarlayın.",
+      "Işık koşullarını bitkinin türüne göre düzenleyin.",
+      "Sararma devam ederse bir uzmana danışın."
+    ]
+  },
+  "degerlendirilemedi": {
+    "baslik": "Değerlendirilemedi",
+    "ozet": "Fotoğraf güvenilir bir sonuç için uygun değil veya model emin olamadı.",
+    "olasi_nedenler": [
+      "Fotoğraf bulanık, çok karanlık veya çok parlak",
+      "Karede yaprak yok veya yaprak çok küçük görünüyor",
+      "Belirti, modelin tanıdığı sınıflara benzemiyor"
+    ],
+    "kontrol_et": [
+      "Kamerayı yaprağa 15-25 cm mesafeden, sabit tutun.",
+      "Ortamın yeterince aydınlık olduğundan emin olun."
+    ],
+    "oneriler": [
+      "Robot durduğunda yeni bir fotoğraf çekilmesini bekleyin."
+    ]
+  }
+}

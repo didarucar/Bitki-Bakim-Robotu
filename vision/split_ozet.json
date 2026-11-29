@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "oranlar": {
+    "egitim": 0.7,
+    "dogrulama": 0.15,
+    "test": 0.15
+  },
+  "sabit_gruplar": {
+    "saksi-am": "egitim",
+    "saksi-bc": "egitim",
+    "saksi-sy": "egitim",
+    "saksi-dt": "dogrulama",
+    "saksi-an": "test"
+  },
+  "toplam_goruntu": 971,
+  "toplam_grup": 766,
+  "bolum_toplamlari": {
+    "egitim": 680,
+    "dogrulama": 146,
+    "test": 145
+  },
+  "sinif_bolum": {
+    "belirgin_belirti_yok": {
+      "egitim": 246,
+      "dogrulama": 53,
+      "test": 53
+    },
+    "bitki_yok": {
+      "egitim": 127,
+      "test": 27,
+      "dogrulama": 27
+    },
+    "kulleme_suphesi": {
+      "egitim": 112,
+      "dogrulama": 24,
+      "test": 24
+    },
+    "sararma_belirtisi": {
+      "egitim": 53,
+      "dogrulama": 11,
+      "test": 11
+    },
+    "yaprak_lekesi_belirtisi": {
+      "egitim": 142,
+      "dogrulama": 31,
+      "test": 30
+    }
+  }
+}

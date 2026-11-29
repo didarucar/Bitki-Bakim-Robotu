@@ -1,0 +1,14 @@
+﻿dosya;bitki_turu;gercek;tahmin;guven;esik_ustu
+veri/ham/plantdoc/kulleme_suphesi/pd_0026_kabak.jpg;kabak;kulleme_suphesi;belirgin_belirti_yok;0.81;True
+veri/ham/plantdoc/kulleme_suphesi/pd_0127_kabak.jpg;kabak;kulleme_suphesi;belirgin_belirti_yok;1.00;True
+veri/ham/plantdoc/yaprak_lekesi_belirtisi/pd_0212_domates.jpg;domates;yaprak_lekesi_belirtisi;belirgin_belirti_yok;0.63;False
+veri/ham/plantdoc/yaprak_lekesi_belirtisi/pd_0247_domates.jpg;domates;yaprak_lekesi_belirtisi;belirgin_belirti_yok;0.97;True
+veri/ham/plantdoc/yaprak_lekesi_belirtisi/pd_0262_biber.jpg;biber;yaprak_lekesi_belirtisi;belirgin_belirti_yok;0.91;True
+veri/ham/plantdoc/sararma_belirtisi/pd_0348_domates.jpg;domates;sararma_belirtisi;belirgin_belirti_yok;0.70;True
+veri/ham/plantdoc/sararma_belirtisi/pd_0353_domates.jpg;domates;sararma_belirtisi;belirgin_belirti_yok;0.87;True
+veri/ham/plantdoc/belirgin_belirti_yok/pd_0421_domates.jpg;domates;belirgin_belirti_yok;yaprak_lekesi_belirtisi;0.99;True
+veri/ham/plantdoc/belirgin_belirti_yok/pd_0533_biber.jpg;biber;belirgin_belirti_yok;yaprak_lekesi_belirtisi;0.89;True
+veri/ham/plantdoc/belirgin_belirti_yok/pd_0545_biber.jpg;biber;belirgin_belirti_yok;yaprak_lekesi_belirtisi;0.85;True
+veri/ham/plantdoc/belirgin_belirti_yok/pd_0565_biber.jpg;biber;belirgin_belirti_yok;yaprak_lekesi_belirtisi;0.83;True
+veri/ham/bitki_yok/coco_000000000092.jpg;yok;bitki_yok;belirgin_belirti_yok;0.78;True
+veri/ham/bitki_yok/coco_000000000092_ov.jpg;yok;bitki_yok;belirgin_belirti_yok;0.43;False

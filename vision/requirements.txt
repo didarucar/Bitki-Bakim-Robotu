@@ -1,0 +1,12 @@
+# vision/ (3. kisi). Once PyTorch CPU surumu:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# sonra:
+#   pip install -r requirements.txt
+# Gelistirmede kullanilan surumler: torch 2.15.0+cpu, Python 3.11 (conda ortami "iot")
+torch>=2.2
+torchvision>=0.17
+numpy>=1.24
+pillow>=10.0
+scikit-learn>=1.3
+matplotlib>=3.7
+flask>=3.0          # yalniz goruntu_alici.py icin

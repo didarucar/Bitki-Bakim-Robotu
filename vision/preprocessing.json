@@ -1,0 +1,30 @@
+{
+  "model_surumu": "v3.0",
+  "model_dosyasi": "modeller/bitki_v3.pt",
+  "mimari": "mobilenet_v2",
+  "siniflar": [
+    "belirgin_belirti_yok",
+    "kulleme_suphesi",
+    "yaprak_lekesi_belirtisi",
+    "sararma_belirtisi",
+    "bitki_yok"
+  ],
+  "yeniden_boyut": 256,
+  "kirpma": 224,
+  "ortalama": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "sapma": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "renk": "RGB",
+  "esik": 0.65,
+  "esik_alti_sonuc": "degerlendirilemedi",
+  "red_siniflari": [
+    "bitki_yok"
+  ]
+}
