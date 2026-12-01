@@ -36,9 +36,12 @@ def stub_predict(image_path):
     """Gerçek model yokken kullanılan yer tutucu: dürüstçe 'değerlendirilemedi' der."""
     return {"label": "not_assessable", "score": None, "model_version": "stub-0", "quality_flag": "no_model"}
 
-
 def load_default_analyzer():
     """vision/predict.py içindeki predict'i yüklemeyi dener; olmazsa stub."""
+    # PYTHONPATH ayarlamadan da çalışsın: bu dosyanın klasörünü (backend/) arama yoluna ekle
+    backend_dir = os.path.dirname(os.path.abspath(__file__))
+    if backend_dir not in sys.path:
+        sys.path.insert(0, backend_dir)
     try:
         from vision.predict import predict
         log.info("Analizör: vision.predict.predict yüklendi")
