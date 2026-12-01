@@ -1,6 +1,13 @@
+# Sirlar
 .env
-.venv/
-__pycache__/
+mosquitto/passwd
+
+# Calisma verisi (veritabani, goruntuler, arsiv)
 data/
 *.db
-mosquitto/passwd
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
