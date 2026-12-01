@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitki İzleme Robotu</title>
+  <style>
+   * {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 44px);
+background: #d9e8d5;
+  color: #17352a;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 44px);
+  line-height: 1.15;
+}
+
+body > p {
+  margin: 0 0 24px;
+  color: #496355;
+}
+
+body > p strong {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #dcebc8;
+  color: #294721;
+  font-size: 14px;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+section {
+  padding: 22px;
+  border: 1px solid #dce6db;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px #17352a0a;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 21px;
+}
+
+section:first-child > p:first-of-type {
+  display: grid;
+  min-height: 170px;
+  margin: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: #183c31;
+  color: #e1efe4;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e7eee6;
+}
+
+li:last-child {
+  border-bottom: 0;
+}
+
+#toprak-nemi,
+#hava-sicakligi {
+  font-weight: 700;
+  color: #206344;
+}
+
+button {
+  min-height: 44px;
+  margin: 3px;
+  padding: 8px 12px;
+  border: 1px solid #dce6db;
+  border-radius: 9px;
+  background: #edf3eb;
+  color: #17352a;
+}
+
+button:disabled {
+  color: #5b6c60;
+}
+
+@media (max-width: 650px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+.nem-gostergeleri {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.nem-karti {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border-radius: 12px;
+  background: #f1f6ef;
+  text-align: center;
+  font-size: 14px;
+}
+
+.nem-halkasi {
+  --doluluk: 0%;
+  --renk: #268451;
+  display: grid;
+  place-items: center;
+  width: min(100%, 96px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--renk) var(--doluluk), #dce8df 0);
+}
+
+#hava-halkasi {
+  --renk: 	#7c3aed;
+}
+
+.nem-halkasi span {
+  display: grid;
+  place-items: center;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  font-size: 16px;
+  font-weight: 700;
+}
+.yon-tuslari {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    ". ileri ."
+    "sol dur sag"
+    ". geri .";
+  gap: 6px;
+  max-width: 270px;
+}
+
+.yon-tuslari button {
+  margin: 0;
+  padding-inline: 4px;
+}
+
+.ileri { grid-area: ileri; }
+.sol { grid-area: sol; }
+.dur { grid-area: dur; }
+.sag { grid-area: sag; }
+.geri { grid-area: geri; }
+
+.yon-tuslari .dur {
+  background: #fce8e6;
+  border-color: #edc3bf;
+  color: #8f3028;
+  font-weight: 700;
+}
+
+.bakim-tuslari {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.bakim-tuslari button {
+  margin: 0;
+}
+.durum-cubugu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin-bottom: 22px;
+  padding: 12px 14px;
+  border: 1px solid #dce6db;
+  border-radius: 14px;
+  background: white;
+  font-size: 14px;
+}
+
+.demo-bilgisi,
+.robot-bilgisi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-bilgisi {
+  color: #496355;
+}
+
+.demo-etiketi {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #dff0d8;
+  color: #245438;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.baglanti-durumu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #5b665f;
+}
+
+.baglanti-durumu::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #89978d;
+}
+
+@media (max-width: 650px) {
+  .durum-cubugu {
+    flex-direction: column;
+  }
+}
+.sulama-paneli {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #dce6db;
+  border-radius: 12px;
+  background: #f1f6ef;
+}
+
+.sulama-paneli h3 {
+  margin: 0 0 10px;
+}
+
+.sulama-paneli p {
+  margin: 6px 0;
+}
+
+#sula-dugmesi:enabled {
+  background: #206344;
+  color: white;
+  cursor: pointer;
+}
+#kamera-bekliyor[hidden],
+#kamera-fotografi[hidden] {
+  display: none;
+}
+#nem-grafigi[hidden] {
+  display: none !important;
+}
+  </style>
+</head>
+<body>
+  <h1>Bitki İzleme Robotu</h1>
+  <div class="durum-cubugu">
+  <div class="demo-bilgisi">
+<strong class="demo-etiketi" id="veri-etiketi">DEMO</strong>
+    <button type="button" id="sensor-testi">Toprak sensörünü geri getir</button>
+  </div>
+
+  <div class="robot-bilgisi">
+    <strong>Robot robot01</strong>
+<span class="baglanti-durumu" id="robot-baglanti">Durum bekleniyor</span>
+<small id="robot-son-veri">Son veri — bilinmiyor</small>
+</div>
+</div>
+
+  <main>
+    <section>
+      <h2>Kamera ve analiz</h2>
+<p id="kamera-bekliyor">Görüntü bekleniyor</p>
+<img id="kamera-fotografi" alt="Örnek bitki fotoğrafı" hidden
+     style="width: 100%; height: 220px; object-fit: contain;
+            background: #183c31; border-radius: 12px;">
+            <p id="kamera-analizi" role="status">Analiz sonucu — Veri yok</p>
+    </section>
+    <section>
+      <h2>Robot kumandası</h2>
+      <p>Kontroller API bağlantısı kurulunca kullanılabilir.</p>
+    <div class="yon-tuslari">
+  <button class="ileri" disabled>↑ İleri</button>
+  <button class="sol" disabled>← Sol</button>
+  <button class="dur" disabled>Dur</button>
+  <button class="sag" disabled>Sağ →</button>
+  <button class="geri" disabled>↓ Geri</button>
+</div>
+
+<div class="bakim-tuslari">
+  <button disabled>Ölç</button>
+</div>
+<div class="sulama-paneli">
+  <h3>Sulama</h3>
+  <p>Toprak nemi — <strong id="sulama-nem">Veri yok</strong></p>
+  <p>Su seviyesi — <strong id="sulama-su">Veri yok</strong></p>
+  <p>Bekleme süresi — <strong id="sulama-bekleme">Veri yok</strong></p>
+  <p>Otomatik sulama — Kapalı</p>
+
+  <button type="button" id="sula-dugmesi" disabled>Demo sulama isteği</button>
+  <p id="sulama-mesaji" role="status">Veri bekleniyor.</p>
+</div>
+    </section>
+
+    <section>
+      <h2>Sensörler</h2>
+      <div class="nem-gostergeleri">
+  <div class="nem-karti">
+    <div class="nem-halkasi" id="toprak-halkasi">
+      <span id="toprak-nemi">Veri yok</span>
+    </div>
+    <strong>Toprak nemi</strong>
+    <small id="toprak-durum"></small>
+  </div>
+
+  <div class="nem-karti">
+    <div class="nem-halkasi" id="hava-halkasi">
+      <span id="hava-nemi">Veri yok</span>
+    </div>
+    <strong>Hava nemi</strong>
+        <small id="hava-nem-durum"></small>
+  </div>
+</div>
+      <ul>
+  <li>Hava sıcaklığı — <span id="hava-sicakligi"></span><br>
+      <small id="sicaklik-durum"></small></li>
+  <li>Işık — <span id="isik"></span><br>
+      <small id="isik-durum"></small></li>
+  <li>Ön mesafe — <span id="mesafe"></span><br>
+      <small id="mesafe-durum"></small></li>
+  <li>Batarya — <span id="batarya"></span><br>
+      <small id="batarya-durum"></small></li>
+</ul>
+    </section>
+    
+
+    <section>
+      <h2>Geçmiş</h2>
+      <p>DEMO · Saatlik nem ölçümleri</p>
+      <p>
+  <label for="gecmis-bitki">Bitki</label>
+  <select id="gecmis-bitki">
+    <option value="bitki01">Bitki 1</option>
+    <option value="bitki02">Bitki 2</option>
+  </select>
+</p>
+<p>
+  <label for="gecmis-tarih">Tarih</label>
+  <input type="date" id="gecmis-tarih" value="2026-11-23">
+</p>
+<p id="gecmis-mesaj" role="status" hidden></p>
+<canvas id="nem-grafigi" width="440" height="220"
+        style="display: block; width: 100%; height: auto;"
+        role="img" aria-label="Toprak ve hava neminin örnek saatlik grafiği">
+</canvas>
+<p>
+  <span style="color: #206344;">● Toprak nemi</span> ·
+  <span style="color: #7c3aed;">● Hava nemi</span>
+</p>
+    </section>
+  </main>
+  <script type="module">
+async function demoTelemetrisiniOku() {
+  try {
+    const yanit = await fetch("./telemetri-demo.json", { cache: "no-store" });
+    if (!yanit.ok) {
+      throw new Error(`HTTP ${yanit.status}`);
+    }
+    return await yanit.json();
+  } catch (hata) {
+    document.querySelector(".demo-bilgisi span").textContent =
+      "Örnek veri dosyası okunamadı. Yedek değer gösteriliyor.";
+    console.error(hata);
+    return { toprakNemi: 53, olcumSaati: "13:00" };
+  }
+}
+
+const telemetri = await demoTelemetrisiniOku();
+const toprakNemi = telemetri.toprakNemi;
+const havaNemi = telemetri.havaNemi ?? 55;
+
+const testDugmesi = document.getElementById("sensor-testi");
+let toprakSensoruCalisiyor = false;
+let sonGelenVeri = telemetri;
+
+const sensorler = [
+  ["toprak-nemi", "toprak-durum", deger => `%${deger}`, "toprak-halkasi"],
+  ["hava-nemi", "hava-nem-durum", deger => `%${deger}`, "hava-halkasi"],
+  ["hava-sicakligi", "sicaklik-durum", deger => `${deger} °C`],
+  ["isik", "isik-durum", deger => `${deger} lx`],
+  ["mesafe", "mesafe-durum", deger => `${deger} mm`],
+  ["batarya", "batarya-durum", deger => `${deger.toLocaleString("tr-TR")} V`]
+];
+
+function olcumGecerli(olcum) {
+  return Number.isFinite(olcum?.deger) && Boolean(olcum.saat);
+}
+function baglantiDurumunuGoster(mod, durum, sunucuyaErisildi) {
+  const etiket = document.getElementById("veri-etiketi");
+  const baglanti = document.getElementById("robot-baglanti");
+  const sonVeri = document.getElementById("robot-son-veri");
+
+  if (mod === "demo") {
+    etiket.textContent = "DEMO";
+
+    if (!sunucuyaErisildi) {
+      baglanti.textContent = "Demo veri kaynağına erişilemiyor";
+    } else if (durum?.cevrimici === true) {
+      baglanti.textContent = "Demo bağlantısı var";
+    } else if (durum?.cevrimici === false) {
+      baglanti.textContent = "Robot çevrimdışı (demo)";
+    } else {
+      baglanti.textContent = "Demo bağlantı durumu bilinmiyor";
+    }
+  } else {
+    etiket.textContent = "Bağlantı yok";
+
+    if (!sunucuyaErisildi) {
+      baglanti.textContent = "Sunucuya erişilemiyor";
+    } else if (durum?.cevrimici === false) {
+      baglanti.textContent = "Robot çevrimdışı";
+    } else if (durum?.cevrimici !== true || durum?.veriGuncel == null) {
+      etiket.textContent = "Durum bilinmiyor";
+      baglanti.textContent = "Robot verisi doğrulanamadı";
+    } else if (durum.veriGuncel !== true) {
+      etiket.textContent = "Veri güncel değil";
+      baglanti.textContent = "Yeni robot verisi bekleniyor";
+    } else {
+      etiket.textContent = "Canlı veri";
+      baglanti.textContent = "Robot çevrimiçi";
+    }
+  }
+
+  if (durum?.sonVeriSaati) {
+    sonVeri.textContent = `Son veri — ${durum.sonVeriSaati}`;
+  }
+}
+function sensorleriGoster(veri) {
+    baglantiDurumunuGoster("demo", veri?.robotDurumu, Boolean(veri));
+    const kamera = veri?.kamera;
+    const fotograf = document.getElementById("kamera-fotografi");
+const bekliyor = document.getElementById("kamera-bekliyor");
+const dosya = kamera?.fotograf;
+
+if (dosya && fotograf.getAttribute("src") !== dosya) {
+  fotograf.setAttribute("src", dosya);
+}
+fotograf.hidden = !dosya;
+bekliyor.hidden = Boolean(dosya);
+let analizYazisi = "Analiz sonucu — Veri yok";
+
+if (kamera?.image_id) {
+  const analiz = kamera.analiz;
+  analizYazisi = analiz?.image_id === kamera.image_id && analiz.etiket
+        ? `Analiz sonucu — ${analiz.etiket} · Görüntü saati ${kamera.goruntuSaati ?? "bilinmiyor"} · Model ${analiz.modelSurumu ?? "bilinmiyor"} · Belirti skoru ${Number.isFinite(analiz.modelSkoru) ? `%${Math.round(analiz.modelSkoru * 100)}` : "Veri yok"}`
+    : "Analiz sürüyor (demo)";
+}
+
+const analizAlani = document.getElementById("kamera-analizi");
+if (analizAlani.textContent !== analizYazisi) {
+  analizAlani.textContent = analizYazisi;
+}
+  const olcumler = [
+    { deger: veri?.toprakNemi, saat: veri?.olcumSaati },
+    { deger: veri?.havaNemi, saat: veri?.havaNemiSaati },
+    { deger: veri?.havaSicakligi, saat: veri?.sicaklikSaati },
+    veri?.isik,
+    veri?.mesafe,
+    veri?.batarya
+  ];
+
+  sensorler.forEach(([degerId, durumId, bicim, halkaId], sira) => {
+    const anahtar = `robot01-son-${degerId}-olcumu`;
+    const aday = olcumler[sira];
+    const guncel = olcumGecerli(aday) &&
+      (sira !== 0 || toprakSensoruCalisiyor);
+
+    let sonOlcum = JSON.parse(sessionStorage.getItem(anahtar) ?? "null");
+
+    // DEMO açılışında JSON'daki toprak değerini önceki ölçüm olarak göster.
+    if (guncel || (sira === 0 && !sonOlcum && olcumGecerli(aday))) {
+      sonOlcum = aday;
+      sessionStorage.setItem(anahtar, JSON.stringify(sonOlcum));
+    }
+
+    const degerAlani = document.getElementById(degerId);
+    const durumAlani = document.getElementById(durumId);
+
+    degerAlani.textContent = sonOlcum ? bicim(sonOlcum.deger) : "Veri yok";
+
+    const mesajlar = [];
+    if (sonOlcum) {
+      const etiket = guncel ? "Ölçüm saati" : "Son başarılı ölçüm";
+      mesajlar.push(`${etiket} ${sonOlcum.saat}`);
+    }
+    if (!guncel) {
+      mesajlar.push("Şu anda sensörden veri alınamıyor");
+    }
+    durumAlani.textContent = mesajlar.join(" · ");
+
+    if (halkaId) {
+      document.getElementById(halkaId)
+        .style.setProperty("--doluluk", `${sonOlcum?.deger ?? 0}%`);
+    }
+  });
+}
+
+testDugmesi.addEventListener("click", () => {
+  toprakSensoruCalisiyor = !toprakSensoruCalisiyor;
+  testDugmesi.textContent = toprakSensoruCalisiyor
+    ? "Toprak sensörünü kes"
+    : "Toprak sensörünü geri getir";
+  sensorleriGoster(sonGelenVeri);
+  sulamayiGoster(sonGelenVeri);
+});
+const sulaDugmesi = document.getElementById("sula-dugmesi");
+const sulamaMesaji = document.getElementById("sulama-mesaji");
+let demoSulamaIstendi = false;
+
+function sulamayiGoster(veri) {
+  const nem = document.getElementById("toprak-nemi").textContent;
+  const guncelNemVar = toprakSensoruCalisiyor &&
+    olcumGecerli({ deger: veri?.toprakNemi, saat: veri?.olcumSaati });
+
+  const su = veri?.sulama?.suSeviyesi;
+  const bekleme = veri?.sulama?.beklemeSaniye;
+
+  document.getElementById("sulama-nem").textContent =
+    nem === "Veri yok" || guncelNemVar ? nem : `${nem} (son ölçüm)`;
+  document.getElementById("sulama-su").textContent =
+    Number.isFinite(su) ? `%${su}` : "Veri yok";
+  document.getElementById("sulama-bekleme").textContent =
+    Number.isFinite(bekleme) ? `${bekleme} sn` : "Veri yok";
+
+  let engel = "";
+  if (!guncelNemVar) {
+    engel = "Güncel toprak nemi ölçümü bekleniyor.";
+  } else if (!Number.isFinite(su) || su <= 0) {
+    engel = "Haznede su yok veya su seviyesi bilinmiyor.";
+  } else if (bekleme !== 0) {
+    engel = "Sulama bekleme süresi devam ediyor veya bilinmiyor.";
+  }
+
+  sulaDugmesi.disabled = Boolean(engel);
+  if (engel) {
+    demoSulamaIstendi = false;
+  }
+
+  const mesaj = engel || (demoSulamaIstendi
+    ? "Demo sulama isteği alındı."
+    : "Demo sulama isteği gönderilebilir.");
+
+  if (sulamaMesaji.textContent !== mesaj) {
+    sulamaMesaji.textContent = mesaj;
+  }
+}
+
+sulaDugmesi.addEventListener("click", () => {
+  demoSulamaIstendi = true;
+  sulamayiGoster(sonGelenVeri);
+});
+async function telemetriyiYenile() {
+  try {
+    const yanit = await fetch("./telemetri-demo.json", { cache: "no-store" });
+    sonGelenVeri = yanit.ok ? await yanit.json() : null;
+  } catch {
+    sonGelenVeri = null;
+  }
+
+  sensorleriGoster(sonGelenVeri);
+  sulamayiGoster(sonGelenVeri);
+  setTimeout(telemetriyiYenile, 1000);
+}
+
+sensorleriGoster(sonGelenVeri);
+sulamayiGoster(sonGelenVeri);
+setTimeout(telemetriyiYenile, 1000);
+  const grafik = document.getElementById("nem-grafigi");
+const cizim = grafik.getContext("2d");
+
+const bitkiSecimi = document.getElementById("gecmis-bitki");
+const tarihSecimi = document.getElementById("gecmis-tarih");
+const gecmisMesaj = document.getElementById("gecmis-mesaj");
+
+const demoGecmis = {
+  "bitki01": {
+    "2026-11-23": { toprak: [38, 42, 58, 56, 61], hava: [48, 52, 47, 51, 64] },
+    "2026-11-22": { toprak: [45, 47, 44, 40, 38], hava: [58, 57, 55, 52, 50] }
+  },
+  "bitki02": {
+    "2026-11-23": { toprak: [30, 35, 48, 46, 44], hava: [63, 59, 55, 57, 60] }
+  }
+};
+
+function gecmisGrafiginiGuncelle() {
+  const kayit = demoGecmis[bitkiSecimi.value]?.[tarihSecimi.value];
+
+  grafik.hidden = !kayit;
+  gecmisMesaj.hidden = Boolean(kayit);
+  gecmisMesaj.textContent = kayit ? "" : "Bu seçim için kayıt yok.";
+
+  if (!kayit) {
+    return;
+  }
+
+  cizim.clearRect(0, 0, grafik.width, grafik.height);
+  cizim.textAlign = "start";
+  cizim.lineWidth = 1;
+
+  const saatler = ["09:00", "10:00", "11:00", "12:00", "13:00"];
+  const toprakGecmisi = kayit.toprak;
+  const havaGecmisi = kayit.hava;
+
+const sol = 42;
+const sag = 408;
+const ust = 16;
+const alt = 185;
+
+const x = (sira) => sol + sira * (sag - sol) / (saatler.length - 1);
+const y = (yuzde) => alt - yuzde * (alt - ust) / 100;
+
+cizim.font = "14px system-ui";
+cizim.fillStyle = "#496355";
+
+for (const yuzde of [0, 25, 50, 75, 100]) {
+  cizim.strokeStyle = "#dce6db";
+  cizim.beginPath();
+  cizim.moveTo(sol, y(yuzde));
+  cizim.lineTo(sag, y(yuzde));
+  cizim.stroke();
+  cizim.fillText(`%${yuzde}`, 0, y(yuzde) + 5);
+}
+
+cizim.textAlign = "center";
+saatler.forEach((saat, sira) => {
+  cizim.fillText(saat, x(sira), 208);
+});
+
+function cizgiCiz(degerler, renk) {
+  cizim.strokeStyle = renk;
+  cizim.lineWidth = 3;
+  cizim.beginPath();
+  cizim.moveTo(x(0), y(degerler[0]));
+
+  for (let sira = 1; sira < degerler.length; sira++) {
+    cizim.lineTo(x(sira), y(degerler[sira]));
+  }
+
+  cizim.stroke();
+}
+
+cizgiCiz(toprakGecmisi, "#268451");
+cizgiCiz(havaGecmisi, "#7c3aed");
+}
+
+bitkiSecimi.addEventListener("change", gecmisGrafiginiGuncelle);
+tarihSecimi.addEventListener("change", gecmisGrafiginiGuncelle);
+gecmisGrafiginiGuncelle();
+</script>
+</body>
+</html>

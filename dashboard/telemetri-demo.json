@@ -1,0 +1,29 @@
+{    "kamera": {
+    "fotograf": "image_3840.webp",
+    "image_id": "demo-002",
+    "goruntuSaati": "13:15",
+    "analiz": {
+      "image_id": "demo-002",
+      "etiket": "Sararma belirtisi (demo)",
+      "modelSurumu": "demo-v1",
+"modelSkoru": 0.82
+    }
+  },
+    "robotDurumu": {
+    "cevrimici": true,
+    "sonVeriSaati": "13:12"
+  },
+  "toprakNemi": 61,
+  "olcumSaati": "13:05",
+  "havaNemi": 64,
+  "havaNemiSaati": "13:06",
+  "havaSicakligi": 26,
+  "sicaklikSaati": "13:07",
+  "isik": null,
+  "mesafe": { "deger": 380, "saat": "13:08" },
+  "batarya":  { "deger": 11.8, "saat": "13:12" },
+    "sulama": {
+    "suSeviyesi": 70,
+    "beklemeSaniye": 0
+  }
+}
