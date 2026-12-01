@@ -38,7 +38,7 @@
 // ================== AYARLAR ==================
 #define CEKIM_ARALIGI_MS  10000            // 10 saniyede bir fotograf
 #define ROBOT_ID          "robot01"
-#define FIRMWARE_SURUMU   "camera-0.3"
+#define FIRMWARE_SURUMU   "camera-0.4"
 
 // Mevcut kameranin D2 hatti zayif oldugu icin:
 //   - saat 8 MHz
@@ -73,6 +73,21 @@ uint32_t sira = 0;               // Kalici sira numarasi (kart kapansa da devam 
 Preferences hafiza;               // Sira numarasini flash hafizada tutar
 unsigned long sonCekim = 0;
 bool saatVar = false;
+
+// Robot modu: bilgisayar/seri ekran olmadan kendi kendini toparlar
+#define WIFI_HATA_SINIRI   6        // ust uste bu kadar WiFi denemesi basarisizsa kart yeniden baslar
+#define KARE_HATA_SINIRI   5        // ust uste bu kadar kare alinamazsa kart yeniden baslar
+#define SAAT_TEKRAR_MS     60000    // saat alinamadiysa dakikada bir tekrar dene
+int wifiHataSayisi = 0;
+int kareHataSayisi = 0;
+unsigned long sonSaatDenemesi = 0;
+
+void yenidenBaslat(const char *neden) {
+  Serial.printf("[YENIDEN BASLAT] %s\n", neden);
+  Serial.flush();
+  delay(2000);
+  ESP.restart();
+}
 
 // ------------------------------------------------------------
 bool kameraBaslat() {
@@ -113,6 +128,7 @@ void wifiBaglan() {
   Serial.printf("[..]   WiFi'ye baglaniyor: %s ", WIFI_SSID);
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);
+  WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
   unsigned long t0 = millis();
   while (WiFi.status() != WL_CONNECTED && millis() - t0 < 20000) {
@@ -121,14 +137,20 @@ void wifiBaglan() {
   }
   Serial.println();
   if (WiFi.status() == WL_CONNECTED) {
+    wifiHataSayisi = 0;
     Serial.printf("[OK]   WiFi bagli. Kartin IP adresi: %s\n", WiFi.localIP().toString().c_str());
   } else {
-    Serial.println("[HATA] WiFi'ye baglanilamadi. SSID/sifreyi ve 2.4 GHz oldugunu kontrol et.");
+    wifiHataSayisi++;
+    Serial.printf("[HATA] WiFi'ye baglanilamadi (%d/%d). SSID/sifreyi ve 2.4 GHz oldugunu kontrol et.\n",
+                  wifiHataSayisi, WIFI_HATA_SINIRI);
+    WiFi.disconnect(true);
+    if (wifiHataSayisi >= WIFI_HATA_SINIRI) yenidenBaslat("WiFi uzun suredir yok");
   }
 }
 
 // ------------------------------------------------------------
 void saatAl() {
+  sonSaatDenemesi = millis();
   configTime(0, 0, "pool.ntp.org", "time.google.com");  // UTC
   struct tm t;
   saatVar = getLocalTime(&t, 10000);
@@ -165,9 +187,12 @@ void fotografCekVeGonder() {
   if (fb) esp_camera_fb_return(fb);
   fb = esp_camera_fb_get();
   if (!fb) {
-    Serial.println("[HATA] Kare yakalanamadi");
+    kareHataSayisi++;
+    Serial.printf("[HATA] Kare yakalanamadi (%d/%d)\n", kareHataSayisi, KARE_HATA_SINIRI);
+    if (kareHataSayisi >= KARE_HATA_SINIRI) yenidenBaslat("Kamera kare vermiyor");
     return;
   }
+  kareHataSayisi = 0;
 
   time_t simdi;
   time(&simdi);
@@ -253,8 +278,8 @@ void setup() {
   Serial.printf("Sira numarasi %lu'den devam ediyor (sifirlamak icin 'r')\n", (unsigned long)sira + 1);
 
   if (!kameraBaslat()) {
-    Serial.println("Kamera olmadan devam edilemez. RESET'e bas.");
-    while (true) delay(1000);
+    // Robotta kimse RESET'e basamaz: 2 sn bekleyip kendini yeniden baslatir
+    yenidenBaslat("Kamera baslatilamadi (serit kablo yerinde mi?)");
   }
   wifiBaglan();
   if (WiFi.status() == WL_CONNECTED) saatAl();
@@ -267,6 +292,10 @@ void loop() {
   if (WiFi.status() != WL_CONNECTED) {
     wifiBaglan();
     if (WiFi.status() == WL_CONNECTED && !saatVar) saatAl();
+  }
+  // Saat alinamadiysa dakikada bir tekrar dene
+  if (!saatVar && WiFi.status() == WL_CONNECTED && millis() - sonSaatDenemesi >= SAAT_TEKRAR_MS) {
+    saatAl();
   }
 
   // Seri Monitor'den 'c' gelirse hemen cek
