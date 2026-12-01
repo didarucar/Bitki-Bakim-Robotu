@@ -225,7 +225,7 @@ class ImageService:
             except queue.Empty:
                 pass
             except Exception:
-                log.exception("Analiz döngüsü hatası")
+                log.exception("Analiz döngüsü hatası")  
             try:
                 self.archive_due()
             except Exception:
