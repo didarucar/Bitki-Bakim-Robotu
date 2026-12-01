@@ -1,13 +1,16 @@
 {
-  "model_surumu": "v3.0",
-  "tarih": "2026-11-28 21:22",
+  "model_surumu": "v4.0",
+  "tarih": "2026-12-01 10:51",
+  "temel_model": "v3.0",
+  "en_iyi_epok": 2,
+  "esik": 0.85,
   "veri": {
     "egitim": {
       "kulleme_suphesi": 112,
-      "yaprak_lekesi_belirtisi": 142,
-      "sararma_belirtisi": 53,
-      "belirgin_belirti_yok": 246,
-      "bitki_yok": 127
+      "yaprak_lekesi_belirtisi": 196,
+      "sararma_belirtisi": 89,
+      "belirgin_belirti_yok": 372,
+      "bitki_yok": 180
     },
     "dogrulama": {
       "kulleme_suphesi": 24,
@@ -24,205 +27,110 @@
       "bitki_yok": 27
     }
   },
-  "en_iyi_epok": 20,
-  "dogrulama_makro_f1": 0.8995,
-  "esik": 0.65,
   "test": {
+    "makro_f1": 0.9194,
+    "dogruluk": 0.9172,
+    "esik_ile_kapsama": 0.8828,
+    "esik_ile_kabul_edilenlerde_dogruluk": 0.9531,
     "sinif_bazinda": {
       "belirgin_belirti_yok": {
-        "precision": 0.8448,
-        "recall": 0.9245,
-        "f1-score": 0.8829,
+        "precision": 0.8771929824561403,
+        "recall": 0.9433962264150944,
+        "f1-score": 0.9090909090909091,
         "support": 53.0
       },
       "kulleme_suphesi": {
-        "precision": 1.0,
-        "recall": 0.9167,
-        "f1-score": 0.9565,
+        "precision": 0.9565217391304348,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9361702127659575,
         "support": 24.0
       },
       "yaprak_lekesi_belirtisi": {
-        "precision": 0.871,
-        "recall": 0.9,
-        "f1-score": 0.8852,
+        "precision": 0.896551724137931,
+        "recall": 0.8666666666666667,
+        "f1-score": 0.8813559322033898,
         "support": 30.0
       },
       "sararma_belirtisi": {
-        "precision": 1.0,
-        "recall": 0.8182,
-        "f1-score": 0.9,
+        "precision": 0.9090909090909091,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9090909090909091,
         "support": 11.0
       },
       "bitki_yok": {
         "precision": 1.0,
-        "recall": 0.9259,
-        "f1-score": 0.9615,
+        "recall": 0.9259259259259259,
+        "f1-score": 0.9615384615384616,
         "support": 27.0
+      },
+      "accuracy": 0.9172413793103448,
+      "macro avg": {
+        "precision": 0.927871470963083,
+        "recall": 0.9123492789530525,
+        "f1-score": 0.9194492849379253,
+        "support": 145.0
+      },
+      "weighted avg": {
+        "precision": 0.91961587264444,
+        "recall": 0.9172413793103448,
+        "f1-score": 0.9176008256264918,
+        "support": 145.0
       }
-    },
-    "makro_f1": 0.9172,
-    "dogruluk": 0.9103,
-    "karisiklik_matrisi": [
-      [
-        49,
-        0,
-        4,
-        0,
-        0
-      ],
-      [
-        2,
-        22,
-        0,
-        0,
-        0
-      ],
-      [
-        3,
-        0,
-        27,
-        0,
-        0
-      ],
-      [
-        2,
-        0,
-        0,
-        9,
-        0
-      ],
-      [
-        2,
-        0,
-        0,
-        0,
-        25
-      ]
-    ],
-    "esik_ile_kapsama": 0.9724,
-    "esik_ile_kabul_edilenlerde_dogruluk": 0.922
-  },
-  "egitim_gecmisi": [
-    {
-      "epok": 1,
-      "asama": "1",
-      "kayip": 1.1068,
-      "dogrulama_makro_f1": 0.7992
-    },
-    {
-      "epok": 2,
-      "asama": "1",
-      "kayip": 0.7156,
-      "dogrulama_makro_f1": 0.7731
-    },
-    {
-      "epok": 3,
-      "asama": "1",
-      "kayip": 0.5476,
-      "dogrulama_makro_f1": 0.8082
-    },
-    {
-      "epok": 4,
-      "asama": "1",
-      "kayip": 0.5039,
-      "dogrulama_makro_f1": 0.8285
-    },
-    {
-      "epok": 5,
-      "asama": "1",
-      "kayip": 0.4559,
-      "dogrulama_makro_f1": 0.7879
-    },
-    {
-      "epok": 6,
-      "asama": "1",
-      "kayip": 0.4011,
-      "dogrulama_makro_f1": 0.817
-    },
-    {
-      "epok": 7,
-      "asama": "1",
-      "kayip": 0.3935,
-      "dogrulama_makro_f1": 0.8131
-    },
-    {
-      "epok": 8,
-      "asama": "1",
-      "kayip": 0.3327,
-      "dogrulama_makro_f1": 0.824
-    },
-    {
-      "epok": 9,
-      "asama": "2",
-      "kayip": 0.3407,
-      "dogrulama_makro_f1": 0.852
-    },
-    {
-      "epok": 10,
-      "asama": "2",
-      "kayip": 0.2543,
-      "dogrulama_makro_f1": 0.8438
-    },
-    {
-      "epok": 11,
-      "asama": "2",
-      "kayip": 0.1448,
-      "dogrulama_makro_f1": 0.8526
-    },
-    {
-      "epok": 12,
-      "asama": "2",
-      "kayip": 0.1296,
-      "dogrulama_makro_f1": 0.8556
-    },
-    {
-      "epok": 13,
-      "asama": "2",
-      "kayip": 0.0941,
-      "dogrulama_makro_f1": 0.859
-    },
-    {
-      "epok": 14,
-      "asama": "2",
-      "kayip": 0.0763,
-      "dogrulama_makro_f1": 0.8754
-    },
-    {
-      "epok": 15,
-      "asama": "2",
-      "kayip": 0.0687,
-      "dogrulama_makro_f1": 0.8077
-    },
-    {
-      "epok": 16,
-      "asama": "2",
-      "kayip": 0.1675,
-      "dogrulama_makro_f1": 0.8773
-    },
-    {
-      "epok": 17,
-      "asama": "2",
-      "kayip": 0.1257,
-      "dogrulama_makro_f1": 0.8815
-    },
-    {
-      "epok": 18,
-      "asama": "2",
-      "kayip": 0.0865,
-      "dogrulama_makro_f1": 0.8588
-    },
-    {
-      "epok": 19,
-      "asama": "2",
-      "kayip": 0.0443,
-      "dogrulama_makro_f1": 0.8774
-    },
-    {
-      "epok": 20,
-      "asama": "2",
-      "kayip": 0.0322,
-      "dogrulama_makro_f1": 0.8995
     }
-  ],
-  "sure_sn": 2675.7
+  },
+  "test_kamera_benzetimli": {
+    "makro_f1": 0.8914,
+    "dogruluk": 0.8897,
+    "esik_ile_kapsama": 0.8207,
+    "esik_ile_kabul_edilenlerde_dogruluk": 0.958,
+    "sinif_bazinda": {
+      "belirgin_belirti_yok": {
+        "precision": 0.8448275862068966,
+        "recall": 0.9245283018867925,
+        "f1-score": 0.8828828828828829,
+        "support": 53.0
+      },
+      "kulleme_suphesi": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9166666666666666,
+        "f1-score": 0.9361702127659575,
+        "support": 24.0
+      },
+      "yaprak_lekesi_belirtisi": {
+        "precision": 0.8518518518518519,
+        "recall": 0.7666666666666667,
+        "f1-score": 0.8070175438596491,
+        "support": 30.0
+      },
+      "sararma_belirtisi": {
+        "precision": 0.8333333333333334,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.8695652173913043,
+        "support": 11.0
+      },
+      "bitki_yok": {
+        "precision": 1.0,
+        "recall": 0.9259259259259259,
+        "f1-score": 0.9615384615384616,
+        "support": 27.0
+      },
+      "accuracy": 0.8896551724137931,
+      "macro avg": {
+        "precision": 0.8973069021045035,
+        "recall": 0.8885756940473921,
+        "f1-score": 0.8914348636876509,
+        "support": 145.0
+      },
+      "weighted avg": {
+        "precision": 0.8927903864159875,
+        "recall": 0.8896551724137931,
+        "f1-score": 0.8896424832262624,
+        "support": 145.0
+      }
+    }
+  },
+  "gercek_kamera": {
+    "dogru": 15,
+    "toplam": 15
+  }
 }
