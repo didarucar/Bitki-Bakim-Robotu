@@ -15,7 +15,6 @@ import logging
 import os
 import queue
 import sqlite3
-import sys
 import threading
 import time
 import uuid
@@ -38,10 +37,11 @@ def stub_predict(image_path):
 
 def load_default_analyzer():
     """vision/predict.py içindeki predict'i yüklemeyi dener; olmazsa stub."""
-    # PYTHONPATH ayarlamadan da çalışsın: bu dosyanın klasörünü (backend/) arama yoluna ekle
-    backend_dir = os.path.dirname(os.path.abspath(__file__))
-    if backend_dir not in sys.path:
-        sys.path.insert(0, backend_dir)
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))     # backend/
+    for yol in (os.path.dirname(here), here):             # repo kökü, sonra backend/
+        if yol not in sys.path:
+            sys.path.insert(0, yol)                        # PYTHONPATH olmadan vision/ bulunsun
     try:
         from vision.predict import predict
         log.info("Analizör: vision.predict.predict yüklendi")
