@@ -1,133 +1,68 @@
 {
-  "model_surumu": "v4.0",
-  "tarih": "2026-12-01 10:51",
-  "temel_model": "v3.0",
-  "en_iyi_epok": 2,
-  "esik": 0.85,
+  "model_surumu": "v5.0",
+  "tarih": "2026-12-03 17:14",
+  "temel_model": "v4.0",
+  "en_iyi_epok": 5,
+  "esik": 0.6,
+  "red_esik": 0.3,
   "veri": {
     "egitim": {
-      "kulleme_suphesi": 112,
-      "yaprak_lekesi_belirtisi": 196,
-      "sararma_belirtisi": 89,
-      "belirgin_belirti_yok": 372,
+      "kulleme_suphesi": 221,
+      "yaprak_lekesi_belirtisi": 954,
+      "sararma_belirtisi": 187,
+      "belirgin_belirti_yok": 1018,
       "bitki_yok": 180
     },
     "dogrulama": {
-      "kulleme_suphesi": 24,
-      "yaprak_lekesi_belirtisi": 31,
-      "belirgin_belirti_yok": 53,
-      "sararma_belirtisi": 11,
+      "kulleme_suphesi": 39,
+      "yaprak_lekesi_belirtisi": 152,
+      "belirgin_belirti_yok": 167,
+      "sararma_belirtisi": 27,
       "bitki_yok": 27
     },
     "test": {
-      "kulleme_suphesi": 24,
-      "yaprak_lekesi_belirtisi": 30,
-      "belirgin_belirti_yok": 53,
-      "sararma_belirtisi": 11,
+      "kulleme_suphesi": 30,
+      "yaprak_lekesi_belirtisi": 116,
+      "belirgin_belirti_yok": 142,
+      "sararma_belirtisi": 26,
       "bitki_yok": 27
     }
   },
-  "test": {
-    "makro_f1": 0.9194,
-    "dogruluk": 0.9172,
-    "esik_ile_kapsama": 0.8828,
-    "esik_ile_kabul_edilenlerde_dogruluk": 0.9531,
-    "sinif_bazinda": {
-      "belirgin_belirti_yok": {
-        "precision": 0.8771929824561403,
-        "recall": 0.9433962264150944,
-        "f1-score": 0.9090909090909091,
-        "support": 53.0
-      },
-      "kulleme_suphesi": {
-        "precision": 0.9565217391304348,
-        "recall": 0.9166666666666666,
-        "f1-score": 0.9361702127659575,
-        "support": 24.0
-      },
-      "yaprak_lekesi_belirtisi": {
-        "precision": 0.896551724137931,
-        "recall": 0.8666666666666667,
-        "f1-score": 0.8813559322033898,
-        "support": 30.0
-      },
-      "sararma_belirtisi": {
-        "precision": 0.9090909090909091,
-        "recall": 0.9090909090909091,
-        "f1-score": 0.9090909090909091,
-        "support": 11.0
-      },
-      "bitki_yok": {
-        "precision": 1.0,
-        "recall": 0.9259259259259259,
-        "f1-score": 0.9615384615384616,
-        "support": 27.0
-      },
-      "accuracy": 0.9172413793103448,
-      "macro avg": {
-        "precision": 0.927871470963083,
-        "recall": 0.9123492789530525,
-        "f1-score": 0.9194492849379253,
-        "support": 145.0
-      },
-      "weighted avg": {
-        "precision": 0.91961587264444,
-        "recall": 0.9172413793103448,
-        "f1-score": 0.9176008256264918,
-        "support": 145.0
-      }
-    }
+  "test_v3": {
+    "goruntu": 145,
+    "makro_f1_ham": 0.9674,
+    "dogruluk_ham": 0.9724,
+    "bitki_olup_bitki_yok_denen": "0/118",
+    "bitki_olmayip_bitki_denen": "0/27",
+    "sonuc_verilen_bitki_orani": 0.9322,
+    "sonuc_verilenlerde_dogruluk": 1.0
   },
-  "test_kamera_benzetimli": {
-    "makro_f1": 0.8914,
-    "dogruluk": 0.8897,
-    "esik_ile_kapsama": 0.8207,
-    "esik_ile_kabul_edilenlerde_dogruluk": 0.958,
-    "sinif_bazinda": {
-      "belirgin_belirti_yok": {
-        "precision": 0.8448275862068966,
-        "recall": 0.9245283018867925,
-        "f1-score": 0.8828828828828829,
-        "support": 53.0
-      },
-      "kulleme_suphesi": {
-        "precision": 0.9565217391304348,
-        "recall": 0.9166666666666666,
-        "f1-score": 0.9361702127659575,
-        "support": 24.0
-      },
-      "yaprak_lekesi_belirtisi": {
-        "precision": 0.8518518518518519,
-        "recall": 0.7666666666666667,
-        "f1-score": 0.8070175438596491,
-        "support": 30.0
-      },
-      "sararma_belirtisi": {
-        "precision": 0.8333333333333334,
-        "recall": 0.9090909090909091,
-        "f1-score": 0.8695652173913043,
-        "support": 11.0
-      },
-      "bitki_yok": {
-        "precision": 1.0,
-        "recall": 0.9259259259259259,
-        "f1-score": 0.9615384615384616,
-        "support": 27.0
-      },
-      "accuracy": 0.8896551724137931,
-      "macro avg": {
-        "precision": 0.8973069021045035,
-        "recall": 0.8885756940473921,
-        "f1-score": 0.8914348636876509,
-        "support": 145.0
-      },
-      "weighted avg": {
-        "precision": 0.8927903864159875,
-        "recall": 0.8896551724137931,
-        "f1-score": 0.8896424832262624,
-        "support": 145.0
-      }
-    }
+  "test_v3_kamera_benzetimli": {
+    "goruntu": 145,
+    "makro_f1_ham": 0.9614,
+    "dogruluk_ham": 0.9655,
+    "bitki_olup_bitki_yok_denen": "0/118",
+    "bitki_olmayip_bitki_denen": "0/27",
+    "sonuc_verilen_bitki_orani": 0.9068,
+    "sonuc_verilenlerde_dogruluk": 0.9907
+  },
+  "test_plantdoc": {
+    "goruntu": 196,
+    "makro_f1_ham": 0.7556,
+    "dogruluk_ham": 0.9541,
+    "bitki_olup_bitki_yok_denen": "3/196",
+    "bitki_olmayip_bitki_denen": "0/0",
+    "sonuc_verilen_bitki_orani": 0.9235,
+    "sonuc_verilenlerde_dogruluk": 0.9724
+  },
+  "test_plantdoc_kamera_benzetimli": {
+    "goruntu": 196,
+    "makro_f1_ham": 0.7248,
+    "dogruluk_ham": 0.9439,
+    "bitki_olup_bitki_yok_denen": "0/196",
+    "bitki_olmayip_bitki_denen": "0/0",
+    "sonuc_verilen_bitki_orani": 0.9184,
+    "sonuc_verilenlerde_dogruluk": 0.9889
   },
   "gercek_kamera": {
     "dogru": 15,

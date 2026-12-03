@@ -36,6 +36,15 @@ import torch.nn as nn
 from PIL import Image, ImageOps
 from torchvision import models, transforms
 
+
+def _karar():
+    """karar.py'yi hem paket icinden (backend: vision.tahmin) hem dogrudan calistirmada bul."""
+    try:
+        from . import karar
+    except ImportError:
+        import karar
+    return karar
+
 KLASOR = Path(__file__).resolve().parent
 
 # Kalite kontrol sinirlari (27.11.2026, kendi veri setimizde olculdu:
@@ -85,6 +94,9 @@ class Analizci:
         self.siniflar = self.ayar["siniflar"]
         self.red_siniflari = set(self.ayar.get("red_siniflari", []))
         self.esik = float(self.ayar["esik"])
+        # v5+: "bitki_yok" icin ayri esik ve iki bakis (orta kirpma + tum kare). Yoksa eski kural.
+        self.red_esik = self.ayar.get("red_esik")
+        self.iki_bakis = bool(self.ayar.get("gorunumler"))
         self.model_surumu = self.ayar["model_surumu"]
 
         model = models.mobilenet_v2(weights=None)
@@ -93,6 +105,8 @@ class Analizci:
         model.eval()
         self.model = model
 
+        gorunum_donusumleri = _karar().gorunum_donusumleri
+        self.gorunumler = gorunum_donusumleri(self.ayar)
         self.donusum = transforms.Compose([
             transforms.Resize(self.ayar["yeniden_boyut"]),
             transforms.CenterCrop(self.ayar["kirpma"]),
@@ -141,16 +155,15 @@ class Analizci:
             return self._sonuc(image_id, "degerlendirilemedi", baslangic, kalite=kalite, neden="bulanik")
 
         with torch.no_grad():
-            olas = torch.softmax(self.model(self.donusum(im).unsqueeze(0)), dim=1)[0].numpy()
-        en_iyi = int(olas.argmax())
-        skor = float(olas[en_iyi])
+            if self.iki_bakis:
+                x = torch.stack([d(im) for d in self.gorunumler])
+                olas = torch.softmax(self.model(x), dim=1).mean(0).numpy()
+            else:
+                olas = torch.softmax(self.model(self.donusum(im).unsqueeze(0)), dim=1)[0].numpy()
         olasiliklar = {s: round(float(p), 4) for s, p in zip(self.siniflar, olas)}
 
-        if self.siniflar[en_iyi] in self.red_siniflari:
-            return self._sonuc(image_id, "degerlendirilemedi", baslangic, skor, olasiliklar, kalite, "bitki_yok")
-        if skor < self.esik:
-            return self._sonuc(image_id, "degerlendirilemedi", baslangic, skor, olasiliklar, kalite, "dusuk_guven")
-        return self._sonuc(image_id, self.siniflar[en_iyi], baslangic, skor, olasiliklar, kalite)
+        sonuc, skor, neden = _karar().karar_ver(olas, self.siniflar, self.esik, self.red_esik, tuple(self.red_siniflari))
+        return self._sonuc(image_id, sonuc, baslangic, skor, olasiliklar, kalite, neden)
 
 
 def toplu_tahmin(klasor, ayrinti=False):

@@ -1,6 +1,6 @@
 {
-  "model_surumu": "v4.0",
-  "model_dosyasi": "modeller/bitki_v4.pt",
+  "model_surumu": "v5.0",
+  "model_dosyasi": "modeller/bitki_v5.pt",
   "mimari": "mobilenet_v2",
   "siniflar": [
     "belirgin_belirti_yok",
@@ -22,9 +22,14 @@
     0.225
   ],
   "renk": "RGB",
-  "esik": 0.85,
+  "esik": 0.6,
   "esik_alti_sonuc": "degerlendirilemedi",
   "red_siniflari": [
     "bitki_yok"
+  ],
+  "red_esik": 0.3,
+  "gorunumler": [
+    "orta_kirpma",
+    "tum_kare"
   ]
 }

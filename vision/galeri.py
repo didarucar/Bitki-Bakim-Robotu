@@ -42,7 +42,9 @@ SAYFA = r"""<!DOCTYPE html>
  #buyuk img{max-width:92vw;max-height:82vh}
  #hata{background:#fdecea;color:#b71c1c;padding:10px 20px;display:none}
 </style></head><body>
-<header><h1>📷 Kamera Galerisi</h1><div class="ozet" id="ozet"></div><div id="durum">yükleniyor…</div></header>
+<header><h1>📷 Kamera Galerisi</h1><div class="ozet" id="ozet"></div>
+<label style="font-size:14px;cursor:pointer"><input type="checkbox" id="sadeceBitki" checked onchange="yenile()"> Sadece bitki bulunanları göster</label>
+<div id="durum">yükleniyor…</div></header>
 <div id="hata"></div>
 <main id="liste"></main>
 <div id="buyuk" onclick="this.style.display='none'"><img id="buyukimg"><div id="buyukyazi" style="margin-top:10px"></div></div>
@@ -64,9 +66,11 @@ async function yenile(){
     const r = await fetch("/veri"); const v = await r.json();
     if(v.hata){ throw new Error(v.hata); }
     document.getElementById("hata").style.display="none";
-    const liste = v.images || [];
+    const tum = v.images || [];
+    const sadece = document.getElementById("sadeceBitki").checked;
+    const liste = sadece ? tum.filter(g => g.status === "done" && g.result_label && g.result_label !== "not_assessable") : tum;
     const say = {}; liste.forEach(g=>{ const k = (g.status==="done"||g.status==="failed") ? (TR[g.result_label]||g.result_label) : "analiz ediliyor"; say[k]=(say[k]||0)+1; });
-    document.getElementById("ozet").innerHTML = `<span><b>${liste.length}</b> fotoğraf</span>` +
+    document.getElementById("ozet").innerHTML = `<span><b>${liste.length}</b> fotoğraf` + (sadece ? ` (son ${tum.length} kareden)` : ``) + `</span>` +
       Object.entries(say).map(([k,n])=>`<span>${k}: <b>${n}</b></span>`).join("");
     document.getElementById("durum").textContent = "son yenileme: " + new Date().toLocaleTimeString("tr-TR");
     document.getElementById("liste").innerHTML = liste.map(g=>{
