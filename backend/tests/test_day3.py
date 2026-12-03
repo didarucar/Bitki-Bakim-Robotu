@@ -42,6 +42,7 @@ class Base(unittest.TestCase):
         self.images = self.app.extensions["images"]
 
     def tearDown(self):
+        db.DbWriter.close_all()
         self.tmp.cleanup()
 
     def q(self, sql, *a):
