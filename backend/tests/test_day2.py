@@ -33,6 +33,7 @@ class BridgeBase(unittest.TestCase):
         self.b = MqttBridge(self.app.config)       # start() çağrılmaz: sadece handle_message test edilir
 
     def tearDown(self):
+        db.DbWriter.close_all()
         self.tmp.cleanup()
 
     def q(self, sql, *a):
@@ -168,6 +169,7 @@ class ApiBridgeTests(unittest.TestCase):
         return app.test_client()
 
     def tearDown(self):
+        db.DbWriter.close_all()
         self.tmp.cleanup()
 
     def test_command_published(self):
