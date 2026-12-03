@@ -1,0 +1,16 @@
+﻿dosya;beklenen;sonuc;guven;degerlendirme
+bitki_0415.jpg;bitki_var;dusuk_guven;0.722;DOGRU
+bitki_0418.jpg;bitki_var;sararma_belirtisi;0.885;DOGRU
+bitki_0419.jpg;bitki_var;dusuk_guven;0.599;DOGRU
+img-20261129-125147-r01-0086.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+img-20261129-125157-r01-0087.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+img-20261129-125207-r01-0088.jpg;bitki_yok;bitki_yok;0.981;DOGRU
+img-20261129-125217-r01-0089.jpg;bitki_yok;bitki_yok;0.999;DOGRU
+img-20261129-125227-r01-0090.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+img-20261129-125237-r01-0091.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+img-20261129-125247-r01-0092.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+img-20261129-125257-r01-0093.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+tavan_0420.jpg;bitki_yok;bitki_yok;1.0;DOGRU
+yaprak_0416.jpg;belirgin_belirti_yok;belirgin_belirti_yok;1.0;DOGRU
+yaprak_0417.jpg;belirgin_belirti_yok;belirgin_belirti_yok;0.986;DOGRU
+yaprak_elde.jpg;bitki_var;yaprak_lekesi_belirtisi;0.962;DOGRU

@@ -1,0 +1,18 @@
+{
+ "v4_plantdoc": 0.7637,
+ "v4_plantdoc_sinif": {
+  "belirgin_belirti_yok": 0.94,
+  "kulleme_suphesi": 0.706,
+  "yaprak_lekesi_belirtisi": 0.838,
+  "sararma_belirtisi": 0.571
+ },
+ "v4_plantdoc_kamera": 0.7077,
+ "v5_plantdoc": 0.9445,
+ "v5_plantdoc_sinif": {
+  "belirgin_belirti_yok": 0.956,
+  "kulleme_suphesi": 1.0,
+  "yaprak_lekesi_belirtisi": 0.965,
+  "sararma_belirtisi": 0.857
+ },
+ "v5_plantdoc_kamera": 0.9059
+}
