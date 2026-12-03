@@ -1,3 +1,4 @@
+
 """IoTProjem Flask API — GÜN 3 sürümü.
 
 Akış (plan): Dashboard -> Flask API -> MQTT broker -> kontrol ESP32.  Robot -> telemetri/ack -> MQTT -> sunucu -> dashboard.
