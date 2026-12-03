@@ -1,3 +1,4 @@
+
 """SQLite yardımcıları.
 Okuma: her istek kendi bağlantısını açar (WAL sayesinde okuma yazmayı engellemez).
 Yazma: HEPSİ DbWriter üzerinden geçer -> aynı anda tek yazan, sıralı ve atomik (Gün 3)."""
@@ -70,6 +71,24 @@ class DbWriter:
             if key not in cls._registry:
                 cls._registry[key] = cls(path)
             return cls._registry[key]
+
+    @classmethod
+    def close_all(cls):
+        """Tüm yazıcıların bağlantısını kapatıp kayıttan siler (testler + temiz kapanış).
+        Windows'ta açık SQLite/WAL dosyası silinemediği için testlerin tearDown'ında çağrılır."""
+        with cls._reg_lock:
+            writers = list(cls._registry.values())
+            cls._registry.clear()
+        for w in writers:
+            w.close()
+
+    def close(self):
+        with self._lock:
+            if self._conn is not None:
+                try:
+                    self._conn.close()
+                finally:
+                    self._conn = None
 
     def __init__(self, path):
         self.path = path
