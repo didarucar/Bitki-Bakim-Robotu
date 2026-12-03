@@ -1,3 +1,5 @@
+[README.md](https://github.com/user-attachments/files/35819696/README.md)
+
 # IoTProjem — Sunucu / MQTT / API / Veritabanı (2. kişi)
 
 Bitki izleme robotu için sunucu altyapısı: **Flask API + Mosquitto/paho-mqtt köprüsü + SQLite + görüntü analiz/arşiv kuyruğu**.
