@@ -1,3 +1,4 @@
+[api_contract.md](https://github.com/user-attachments/files/35819780/api_contract.md)
 # IoTProjem API Sözleşmesi (v1.0 — Gün 4 sonu; en altta Gün 2-4 ekleri var)
 
 Taban adres: `http://<demo-bilgisayar-ip>:5000`. Zamanlar UTC ISO-8601 (`...Z`); panelde Türkiye saati gösterilir.
