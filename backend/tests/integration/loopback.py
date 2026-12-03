@@ -1,3 +1,4 @@
+
 """Bellekte çalışan SAHTE BROKER + SAHTE ROBOT (firmware benzetimi).
 Gerçek Mosquitto/ESP32 olmadan köprü + API + veritabanı zincirini uçtan uca sınamak için.
 Senkron çalışır: publish edilen mesaj aynı çağrıda abonelere teslim edilir (testler deterministik olur)."""
