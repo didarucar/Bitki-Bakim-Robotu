@@ -1,3 +1,4 @@
+
 """Görüntü servisi (GÜN 3): yükleme kaydı -> analiz kuyruğu -> panel bildirimi -> kalıcı JPEG/JSON arşivi.
 
 Akış (plan):  geçici görüntü (tmp/) -> analiz (3. kişinin predict fonksiyonu) -> panel 'displayed' bildirimi
@@ -34,6 +35,7 @@ class DuplicateImage(Exception):
 def stub_predict(image_path):
     """Gerçek model yokken kullanılan yer tutucu: dürüstçe 'değerlendirilemedi' der."""
     return {"label": "not_assessable", "score": None, "model_version": "stub-0", "quality_flag": "no_model"}
+
 
 def load_default_analyzer():
     """vision/predict.py içindeki predict'i yüklemeyi dener; olmazsa stub."""
@@ -225,7 +227,7 @@ class ImageService:
             except queue.Empty:
                 pass
             except Exception:
-                log.exception("Analiz döngüsü hatası")  
+                log.exception("Analiz döngüsü hatası")
             try:
                 self.archive_due()
             except Exception:
