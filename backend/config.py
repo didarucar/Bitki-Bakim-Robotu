@@ -2,7 +2,10 @@
 import os
 from dotenv import load_dotenv
 
-load_dotenv()  # .env varsa ortam değişkenlerine yükler
+# .env varsa ortam değişkenlerine yükler. Testler IOTPROJEM_NO_DOTENV=1 verir (bkz. tests/__init__.py):
+# böylece kişisel .env (API_TOKEN, DEMO_MODE vb.) test sonuçlarını bozmaz.
+if os.getenv("IOTPROJEM_NO_DOTENV") != "1":
+    load_dotenv()
 
 
 def _bool(name, default):
