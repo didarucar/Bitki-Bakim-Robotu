@@ -1,3 +1,4 @@
+
 """Robot hazır değilken dashboard (4. kişi) çalışsın diye ürettiğimiz örnek veriler.
 Hepsi "demo": true ile işaretlidir; dashboard bunları gerçek veri gibi göstermemelidir."""
 import math
