@@ -1,3 +1,4 @@
+
 """UÇTAN UCA ENTEGRASYON TESTLERİ (broker/ESP32 gerekmez).
 Plan 11 "Ortak son test" maddelerinin sunucu tarafını bellekte sınar:
   eski/tekrar komut, süresi geçmiş komut, broker kopması, sunucu yeniden başlatma, 20 kare görüntü zinciri,
@@ -43,6 +44,7 @@ class Base(unittest.TestCase):
     def tearDown(self):
         for b in self.bridges:
             b.stop()
+        db.DbWriter.close_all()
         self.tmp.cleanup()
 
     def build(self, analyzer=None, **extra):
