@@ -5,6 +5,7 @@ import time
 import unittest
 
 from app import create_app
+import db
 from bridge import MqttBridge
 
 
@@ -18,6 +19,7 @@ class Day4Tests(unittest.TestCase):
         self.c = self.app.test_client()
 
     def tearDown(self):
+        db.DbWriter.close_all()
         self.tmp.cleanup()
 
     def test_time_endpoint(self):
