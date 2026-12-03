@@ -1,3 +1,4 @@
+
 """SAHTE ROBOT: gerçek ESP32 yokken köprüyü uçtan uca test eder.
   * her 2 sn telemetri yayınlar (seq artar, boot_id sabit),
   * 'online' durumunu retained yayınlar; kopunca broker LWT ile 'offline' yazar,
